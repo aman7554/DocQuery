@@ -9,7 +9,6 @@ const FileUploadComponent: React.FC = () => {
     const fileInputRef = React.useRef<HTMLInputElement>(null);
 
     const handleCardClick = () => {
-        // Trigger the hidden native file selector click event
         fileInputRef.current?.click();
     };
 
@@ -19,20 +18,20 @@ const FileUploadComponent: React.FC = () => {
             const file = files.item(0);
             if (file) {
                 setIsUploading(true);
-                setUploadedFile(null); // Reset layout state
+                setUploadedFile(null);
 
                 const formData = new FormData();
                 formData.append('pdf', file);
 
                 try {
-                    const res = await fetch("http://localhost:8000/upload/pdf", {
+                    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/upload/pdf`, {
                         method: 'POST',
                         body: formData,
                     });
 
                     if (res.ok) {
                         console.log("File uploaded successfully");
-                        setUploadedFile(file.name); // Store file name for UI feedback
+                        setUploadedFile(file.name);
                     } else {
                         console.error("Upload failed");
                     }
@@ -47,7 +46,6 @@ const FileUploadComponent: React.FC = () => {
 
     return (
         <div className="w-full">
-            {/* Hidden Native HTML File Input */}
             <input
                 type="file"
                 ref={fileInputRef}
@@ -56,7 +54,6 @@ const FileUploadComponent: React.FC = () => {
                 className="hidden"
             />
 
-            {/* Interactive Upload Card Area */}
             <div
                 onClick={!isUploading ? handleCardClick : undefined}
                 className={`w-full border-2 border-dashed rounded-xl p-6 bg-card text-center transition-all duration-200 flex flex-col items-center justify-center gap-y-3 group shadow-xs select-none
@@ -66,7 +63,6 @@ const FileUploadComponent: React.FC = () => {
                     }
                 `}
             >
-                {/* Dynamic Status Icon Container */}
                 <div className={`h-10 w-10 rounded-full flex items-center justify-center transition-transform duration-200
                     ${uploadedFile
                         ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
@@ -82,7 +78,7 @@ const FileUploadComponent: React.FC = () => {
                     )}
                 </div>
 
-                {/* Dynamic Text Information Block */}
+
                 <div className="flex flex-col gap-y-1">
                     <span className="text-xs font-semibold tracking-tight text-foreground">
                         {isUploading ? "Uploading file..." : uploadedFile ? "Upload Complete" : "Upload Document"}

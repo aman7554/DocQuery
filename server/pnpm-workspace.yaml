@@ -1,4 +1,0 @@
-allowBuilds:
-  '@google/genai': true
-  msgpackr-extract: false
-  protobufjs: false

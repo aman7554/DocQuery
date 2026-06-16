@@ -1,10 +1,10 @@
-// client/app/components/chat.tsx
+
 'use client'
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import * as React from 'react';
-// Import Clerk authentication components right into the workspace
+
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
 interface IMessage {
@@ -31,7 +31,7 @@ const ChatComponent: React.FC = () => {
         setIsLoading(true);
 
         try {
-            const res = await fetch(`http://localhost:8000/chat?query=${encodeURIComponent(userQueryText)}`);
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/chat?query=${encodeURIComponent(userQueryText)}`);
             const data = await res.json();
             if (data.reply) {
                 setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
@@ -46,7 +46,6 @@ const ChatComponent: React.FC = () => {
 
     return (
         <div className="flex flex-col h-full w-full overflow-hidden bg-background">
-            {/* STATIC HEADER - Auth actions live beautifully right here */}
             <header className="h-14 border-b border-border flex items-center justify-between px-6 bg-background shrink-0 z-10">
                 <div className="flex items-center gap-x-2">
                     <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -55,7 +54,6 @@ const ChatComponent: React.FC = () => {
                     </span>
                 </div>
 
-                {/* Clerk Auth Actions integrated seamlessly into your interface */}
                 <div className="flex items-center gap-x-3">
                     <Show when="signed-out">
                         <SignInButton mode="modal">
@@ -75,7 +73,7 @@ const ChatComponent: React.FC = () => {
                 </div>
             </header>
 
-            {/* Scrollable Conversation Stream */}
+
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
                 {messages.length === 0 ? (
                     <div className="h-full flex flex-col items-center justify-center text-center max-w-sm mx-auto space-y-3">
@@ -109,7 +107,6 @@ const ChatComponent: React.FC = () => {
                 <div ref={chatEndRef} />
             </div>
 
-            {/* Static Input Container */}
             <div className="p-4 bg-background border-t border-border shrink-0">
                 <div className="max-w-2xl mx-auto flex items-center gap-x-2 bg-card border border-input p-1.5 rounded-xl shadow-xs">
                     <Input

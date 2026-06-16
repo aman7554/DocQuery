@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import multer from "multer";
-import fs from "fs"; // <-- Added to handle system files
+import fs from "fs";
 import { Queue } from "bullmq";
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai"
 import { QdrantVectorStore } from "@langchain/qdrant";
@@ -18,7 +18,6 @@ const queue = new Queue('file-upload-queue', {
   },
 });
 
-// 🛠️ FIX: Automatically create the 'uploads' folder if it doesn't exist
 const uploadDir = 'uploads/';
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
@@ -26,7 +25,7 @@ if (!fs.existsSync(uploadDir)) {
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, uploadDir); // <-- Now guaranteed to exist!
+    cb(null, uploadDir);
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
@@ -37,7 +36,10 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:3000', 
+    credentials: true
+}));
 app.use(express.json());
 
 app.get('/', (req, res) => {
