@@ -1,0 +1,50 @@
+# Dependencies & Package Managers (including Yarn PnP & npm/pnpm)
+**/node_modules/
+**/.pnp
+**/.pnp.*
+**/.yarn/*
+!**/.yarn/patches
+!**/.yarn/plugins
+!**/.yarn/releases
+!**/.yarn/versions
+**/.pnpm-store/
+**/.modules.yaml
+**/.turbo/
+**/.cache/
+
+# Testing & Diagnostics
+**/coverage/
+
+# Next.js, Frameworks & Build Outputs
+**/.next/
+**/out/
+**/build/
+**/dist/
+
+# TypeScript & Configurations
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# Environment Variables & Auth Secrets
+**/.env
+**/.clerk/
+**/.vercel
+**/*.pem
+
+# Runtime Local Uploads (Ignores uploaded files, keeps the folder)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# IDE, System & Debug Logs
+**/.vscode/
+**/.idea/
+**/.DS_Store
+**/Thumbs.db
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/*.swp
+**/*.swo
+**/*~

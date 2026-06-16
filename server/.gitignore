@@ -1,0 +1,46 @@
+# ==========================================
+# 1. Local Environment Keys (Never Commit Secrets)
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+!.env.example
+
+# ==========================================
+# 2. Package Managers & Workspace Logs
+# ==========================================
+node_modules/
+**/node_modules/
+.pnpm-debug.log*
+
+# ==========================================
+# 3. Next.js (Client Build Artifacts)
+# ==========================================
+client/.next/
+client/out/
+.next/
+
+# ==========================================
+# 4. Clerk Auth Temp Files
+# ==========================================
+client/.clerk/
+.clerk/
+
+# ==========================================
+# 5. Local Uploads & Data Dumps
+# ==========================================
+server/uploads/
+uploads/
+structure.txt
+
+# ==========================================
+# 6. Operating System Garbage
+# ==========================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
