@@ -2,9 +2,11 @@
 
 DocQuery is an intelligent RAG (Retrieval-Augmented Generation) application designed to process, analyze, and chat with your PDF documents using vector-based search.
 
-## 🛠 Project Structure
-* **Client**: A modern Next.js application managing the user interface and document uploads.
-* **Server**: A Node.js/Express backend that handles file processing, background workers (BullMQ), and vector database operations.
+## 🛠 Tech Stack
+* **Frontend**: Built with [Next.js](https://nextjs.org/) for a fast, responsive user interface.
+* **Authentication**: Secured by [Clerk](https://clerk.com/) for seamless user management and identity protection.
+* **Backend**: Node.js/Express handling PDF ingestion and background workers (BullMQ).
+* **Infrastructure**: Qdrant (Vector Database) and Redis (Caching/Queue) managed via Docker.
 
 ## 🚀 Installation & Setup
 
