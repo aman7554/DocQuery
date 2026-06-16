@@ -1,50 +1,46 @@
-# Dependencies & Package Managers (including Yarn PnP & npm/pnpm)
+# ====================================================================
+# 1. Monorepo Package Managers & Lockfiles
+# ====================================================================
+node_modules/
 **/node_modules/
-**/.pnp
-**/.pnp.*
-**/.yarn/*
-!**/.yarn/patches
-!**/.yarn/plugins
-!**/.yarn/releases
-!**/.yarn/versions
-**/.pnpm-store/
-**/.modules.yaml
-**/.turbo/
-**/.cache/
+.pnpm-debug.log*
 
-# Testing & Diagnostics
-**/coverage/
+# ====================================================================
+# 2. Local Environment Configurations (Private Keys)
+# ====================================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+!.env.example
 
-# Next.js, Frameworks & Build Outputs
-**/.next/
-**/out/
-**/build/
-**/dist/
+# ====================================================================
+# 3. Next.js & Client-Side Build Output
+# ====================================================================
+.next/
+client/.next/
+client/out/
 
-# TypeScript & Configurations
-**/*.tsbuildinfo
-**/next-env.d.ts
+# ====================================================================
+# 4. Auth Cache System (Clerk)
+# ====================================================================
+.clerk/
+client/.clerk/
 
-# Environment Variables & Auth Secrets
-**/.env
-**/.clerk/
-**/.vercel
-**/*.pem
+# ====================================================================
+# 5. Backend Persistence, Local Files & Dumps
+# ====================================================================
+server/uploads/
+uploads/
+structure.txt
 
-# Runtime Local Uploads (Ignores uploaded files, keeps the folder)
-server/uploads/*
-!server/uploads/.gitkeep
-
-# IDE, System & Debug Logs
-**/.vscode/
-**/.idea/
-**/.DS_Store
-**/Thumbs.db
-**/*.log
-**/npm-debug.log*
-**/yarn-debug.log*
-**/yarn-error.log*
-**/pnpm-debug.log*
-**/*.swp
-**/*.swo
-**/*~
+# ====================================================================
+# 6. Operating System Artifacts
+# ====================================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
