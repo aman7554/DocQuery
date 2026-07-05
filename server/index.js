@@ -37,8 +37,8 @@ const upload = multer({ storage: storage });
 
 const app = express();
 app.use(cors({
-    origin: 'http://localhost:3000', 
-    credentials: true
+  origin: 'http://localhost:3000',
+  credentials: true
 }));
 app.use(express.json());
 
@@ -82,7 +82,7 @@ app.get('/chat', async (req, res) => {
     );
 
     const retriever = vectorStore.asRetriever({
-      k: 2,
+      k: 4,
     });
 
     const result = await retriever.invoke(userQuery);
